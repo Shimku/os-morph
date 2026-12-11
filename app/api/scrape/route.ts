@@ -45,7 +45,8 @@ function pickLinks(html: string, baseUrl: string, max = 24): { text: string; hre
 }
 
 export async function GET(req: NextRequest) {
-  const url = req.nextUrl.searchParams.get("url") || "";
+  let url = (req.nextUrl.searchParams.get("url") || "").trim();
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
   if (!url || !/^https?:\/\//i.test(url))
     return Response.json({ error: "Provide a valid http(s) url" }, { status: 400 });
   const ctrl = new AbortController();
