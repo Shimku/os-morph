@@ -227,28 +227,89 @@ function interactionScript(): string {
       if(cw){cw.querySelector('.cw-r').onclick=function(){move(1);};cw.querySelector('.cw-l').onclick=function(){move(-1);};cw.querySelector('.center').onclick=open;cw.querySelector('.cw-b').onclick=function(){move(1);};}
       document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){move(1);}else if(e.key==='ArrowUp'){move(-1);}else if(e.key==='Enter'){open();}});
     }
+
+    // Re-init panels + iPod rows after in-place streaming DOM patches (zero flicker!)
+    function initDynamic(){
+      var panels=document.querySelectorAll('[role=tabpanel]');
+      if(panels.length>1){[].forEach.call(panels,function(p,i){p.style.display=i===0?'':'none';});}
+      var rows=[].slice.call(document.querySelectorAll('.ipod-row'));
+      if(rows.length){
+        var sel=rows.findIndex(function(r){return r.classList.contains('selected');});
+        if(sel<0)sel=0;
+        function paint(){rows.forEach(function(r,i){r.classList.toggle('selected',i===sel);});}
+        function move(d){sel=(sel+d+rows.length)%rows.length;paint();}
+        function open(){var r=rows[sel];var h=r.getAttribute('href')||'';if(/^https?:/i.test(h))nav(r.href);}
+        paint();
+        var cw=document.querySelector('.clickwheel');
+        if(cw){cw.querySelector('.cw-r').onclick=function(){move(1);};cw.querySelector('.cw-l').onclick=function(){move(-1);};cw.querySelector('.center').onclick=open;cw.querySelector('.cw-b').onclick=function(){move(1);};}
+      }
+    }
+    window.addEventListener('message',function(e){
+      if(e.data&&e.data.type==='os-morph-patch'){
+        var el=document.getElementById('os-content');
+        if(el){el.innerHTML=e.data.html||'';initDynamic();}
+      }
+    });
+    // Windows Start menu toggle + hover highlight + Shut Down gag
+    var sb=document.getElementById('startbtn'),sm=document.getElementById('startmenu');
+    if(sb&&sm){
+      sb.addEventListener('click',function(e){e.stopPropagation();sm.style.display=(sm.style.display==='none'?'block':'none');});
+      document.addEventListener('click',function(e){if(!sm.contains(e.target)&&e.target!==sb){sm.style.display='none';}});
+      [].forEach.call(sm.querySelectorAll('.sm-item'),function(it){
+        it.addEventListener('mouseenter',function(){it.style.background='#000080';it.style.color='#fff';});
+        it.addEventListener('mouseleave',function(){it.style.background='';it.style.color='#000';});
+      });
+      var sd=sm.querySelector('.sm-shutdown');
+      if(sd){sd.addEventListener('click',function(){sm.style.display='none';document.body.innerHTML='<div style="position:fixed;inset:0;background:#000;color:#ff8c00;display:flex;align-items:center;justify-content:center;font-family:Tahoma,sans-serif;font-size:24px;font-weight:bold;text-align:center;padding:20px;cursor:pointer" onclick="location.reload()">It is now safe to turn off<br>your computer.<div style="font-size:12px;color:#888;margin-top:16px">(Click anywhere to reboot)</div></div>';});}
+    }
   })();<\/script>`;
 }
 
 function wrapChrome(os: OSKey, body: string, title: string): string {
   const t = esc(title).slice(0, 16);
+  const slot = `<div id="os-content" style="display:contents">${body}</div>`;
   switch (os) {
     case "win95":
-      return `${body}<div class="taskbar"><div class="startbtn"><b>⊞</b> Start</div><div class="tbclock">12:00</div></div>${clockScript()}`;
+      return `${slot}<div class="startmenu" id="startmenu" style="display:none;position:fixed;left:2px;bottom:30px;width:210px;background:#c0c0c0;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #404040;border-bottom:2px solid #404040;box-shadow:2px 2px 0 #000;z-index:9999;font-family:Tahoma,MS Sans Serif,sans-serif;font-size:12px">
+  <div style="display:flex">
+    <div style="width:24px;background:linear-gradient(0deg,#000080,#1084d0);color:#fff;font-weight:bold;writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 3px;font-size:14px;letter-spacing:1px">Windows <span style="font-weight:normal">95</span></div>
+    <div style="flex:1;padding:2px 0">
+      <a class="sm-item" href="https://cerebras.ai" style="display:block;padding:6px 10px;color:#000;text-decoration:none">⚡ Cerebras.ai</a>
+      <a class="sm-item" href="https://apple.com" style="display:block;padding:6px 10px;color:#000;text-decoration:none">🍎 Apple.com</a>
+      <a class="sm-item" href="https://news.ycombinator.com" style="display:block;padding:6px 10px;color:#000;text-decoration:none">📰 Hacker News</a>
+      <a class="sm-item" href="https://sorta.so" style="display:block;padding:6px 10px;color:#000;text-decoration:none">🗂 Sorta.so</a>
+      <a class="sm-item" href="https://shimku.com/ipod" style="display:block;padding:6px 10px;color:#000;text-decoration:none">🎵 Shimku iPod</a>
+      <div style="border-top:1px solid #808080;border-bottom:1px solid #fff;margin:3px 4px"></div>
+      <div class="sm-item sm-shutdown" style="padding:6px 10px;color:#000;cursor:pointer">🔌 Shut Down...</div>
+    </div>
+  </div>
+</div><div class="taskbar"><div class="startbtn" id="startbtn" style="cursor:pointer"><b>⊞</b> Start</div><div class="tbclock">12:00</div></div>${clockScript()}`;
     case "winxp":
-      return `${body}<div class="taskbar"><div class="startbtn">start</div><div class="tbclock">12:00</div></div>${clockScript()}`;
+      return `${slot}<div class="startmenu" id="startmenu" style="display:none;position:fixed;left:2px;bottom:32px;width:240px;border-radius:6px 6px 0 0;overflow:hidden;border:2px solid #0b4db6;box-shadow:3px 3px 10px rgba(0,0,0,.45);z-index:9999;font-family:Tahoma,sans-serif;font-size:12px">
+  <div style="background:linear-gradient(#1f6ce2,#3c8cf3 45%,#1658c7);color:#fff;padding:8px 10px;font-weight:bold;font-size:13px;text-shadow:1px 1px 1px rgba(0,0,0,.5)">👤 Nikita</div>
+  <div style="background:#fff;padding:4px 0;border-top:1px solid #e59700">
+    <a class="sm-item" href="https://cerebras.ai" style="display:block;padding:6px 12px;color:#000;text-decoration:none">⚡ Cerebras.ai</a>
+    <a class="sm-item" href="https://apple.com" style="display:block;padding:6px 12px;color:#000;text-decoration:none">🍎 Apple.com</a>
+    <a class="sm-item" href="https://news.ycombinator.com" style="display:block;padding:6px 12px;color:#000;text-decoration:none">📰 Hacker News</a>
+    <a class="sm-item" href="https://sorta.so" style="display:block;padding:6px 12px;color:#000;text-decoration:none">🗂 Sorta.so</a>
+    <a class="sm-item" href="https://shimku.com/ipod" style="display:block;padding:6px 12px;color:#000;text-decoration:none">🎵 Shimku iPod</a>
+  </div>
+  <div style="background:linear-gradient(#3c8cf3,#1f6ce2);padding:6px 10px;text-align:right;color:#fff">
+    <span class="sm-shutdown" style="cursor:pointer;font-weight:bold">🔴 Turn Off Computer</span>
+  </div>
+</div><div class="taskbar"><div class="startbtn" id="startbtn" style="cursor:pointer">start</div><div class="tbclock">12:00</div></div>${clockScript()}`;
     case "macos9":
-      return `<div class="menubar"><span class="apple"></span><span>File</span><span>Edit</span><span>View</span><span>Special</span><span class="sb-clock" style="margin-left:auto">12:00</span></div>${body}${clockScript()}`;
+      return `<div class="menubar"><span class="apple"></span><span>File</span><span>Edit</span><span>View</span><span>Special</span><span class="sb-clock" style="margin-left:auto">12:00</span></div>${slot}${clockScript()}`;
     case "ios6":
-      return `<div class="screen"><div class="statusbar"><span>●●●●● Carrier</span><span>${t}</span><span>100%▮</span></div>${body}<div class="tabbar"><div class="tab active">Home</div><div class="tab">Browse</div><div class="tab">Search</div><div class="tab">More</div></div></div>`;
+      return `<div class="screen"><div class="statusbar"><span>●●●●● Carrier</span><span>${t}</span><span>100%▮</span></div>${slot}<div class="tabbar"><div class="tab active">Home</div><div class="tab">Browse</div><div class="tab">Search</div><div class="tab">More</div></div></div>`;
     case "holo":
-      return `${body}<div class="navbar"><span>◁</span><span>○</span><span>□</span></div>`;
+      return `${slot}<div class="navbar"><span>◁</span><span>○</span><span>□</span></div>`;
     case "webos":
-      return `<div class="statusbar-w"><span>webOS</span><span class="sb-clock">12:00</span><span>📶 100%</span></div><div class="card">${body}</div><div class="gesture"><i></i></div>${clockScript()}`;
+      return `<div class="statusbar-w"><span>webOS</span><span class="sb-clock">12:00</span><span>📶 100%</span></div><div class="card">${slot}</div><div class="gesture"><i></i></div>${clockScript()}`;
     case "ipod":
-      return `<div class="ipod-device"><div class="ipod-screen"><div class="ipod-titlebar">${t || "iPod"}<span class="batt"><i></i></span></div>${body}</div><div class="clickwheel"><span class="cw-menu">MENU</span><span class="cw-l">◀◀</span><span class="cw-r">▶▶</span><span class="cw-b">▶❙❙</span><div class="center"></div></div></div>`;
+      return `<div class="ipod-device"><div class="ipod-screen"><div class="ipod-titlebar">${t || "iPod"}<span class="batt"><i></i></span></div>${slot}</div><div class="clickwheel"><span class="cw-menu">MENU</span><span class="cw-l">◀◀</span><span class="cw-r">▶▶</span><span class="cw-b">▶❙❙</span><div class="center"></div></div></div>`;
     default:
-      return body;
+      return slot;
   }
 }
 

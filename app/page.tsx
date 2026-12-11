@@ -61,6 +61,7 @@ export default function Page() {
   const siteCache = useRef<Record<string, any>>({});
   const history = useRef<string[]>([]);
   const abortRef = useRef<AbortController | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const activeBase = provider === "custom" ? customBase || "https://api.cerebras.ai/v1" : PROVIDERS[provider].base;
   const activeKey = provider === "cerebras" ? cerebrasKey : provider === "kimi" ? kimiKey : customKey;
@@ -130,10 +131,19 @@ export default function Page() {
     let firstTokenAt = 0; let acc = ""; let lastPaint = 0;
     const title = site.title || targetUrl;
 
+    // Mount the authentic OS shell ONCE so streaming patches DOM in-place with zero flicker!
+    if (targetOs !== "custom") {
+      setSrcdoc(buildSrcdoc(targetOs, `<div style="padding:18px;opacity:.65;font-size:13px">Morphing into ${OS_DEFS[targetOs].label}…</div>`, title));
+    }
+
     const paint = (final = false) => {
       const cleaned = stripFences(acc);
       setRawHtml(cleaned);
-      setSrcdoc(buildSrcdoc(targetOs, cleaned, title));
+      if (targetOs !== "custom" && iframeRef.current?.contentWindow) {
+        iframeRef.current.contentWindow.postMessage({ type: "os-morph-patch", html: cleaned }, "*");
+      } else if (final || targetOs === "custom") {
+        setSrcdoc(buildSrcdoc(targetOs, cleaned, title));
+      }
       if (final) setView((v) => v);
     };
 
@@ -169,7 +179,7 @@ export default function Page() {
             const estTok = acc.length / 4;
             if (secs > 0.05) setTokps(Math.round(estTok / secs));
             setElapsed(Math.round(now - t0));
-            if (now - lastPaint > 100) { lastPaint = now; paint(); }
+            if (now - lastPaint > 60) { lastPaint = now; paint(); }
           }
           if (j.time_info?.completion_time && j.usage?.completion_tokens) {
             serverTokps = Math.round(j.usage.completion_tokens / j.time_info.completion_time);
@@ -317,7 +327,7 @@ export default function Page() {
             {view === "split" && (
               <iframe title="original" src={url} style={frame} sandbox="allow-same-origin" />
             )}
-            <iframe title="transformed" srcDoc={srcdoc} style={frame} sandbox="allow-scripts allow-same-origin allow-popups" />
+            <iframe ref={iframeRef} title="transformed" srcDoc={srcdoc} style={frame} sandbox="allow-scripts allow-same-origin allow-popups" />
           </>
         )}
       </div>
