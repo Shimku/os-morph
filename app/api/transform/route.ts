@@ -29,7 +29,6 @@ export async function POST(req: NextRequest) {
   const payload = {
     model,
     stream: true,
-    temperature: 0.4,
     max_tokens: 4096,
     messages: [
       { role: "system", content: sys },
