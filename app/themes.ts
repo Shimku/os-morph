@@ -73,7 +73,7 @@ TARGET: Modern macOS window. Structure:
 In mac-content: <h2>,<p>,<div class="mac-card"> rows, <button class="mac-btn">Action</button>, real <a href="https://REAL">.` },
   ipod: { key: "ipod", label: "iPod", emoji: "🎧", mode: "fragment", cssUrls: [],
     prompt: `${COMMON_FRAGMENT}
-TARGET: classic iPod menu (shimku.com/ipod style). Output ONLY the menu list that goes on the iPod screen (the device frame, screen header and clickwheel are already drawn by the shell).
+TARGET: classic iPod menu (classic iPod Classic style). Output ONLY the menu list that goes on the iPod screen (the device frame, screen header and clickwheel are already drawn by the shell).
 Structure a single menu:
 <div class="ipod-menu">
   <a href="https://REAL" class="ipod-row"><span class="ipod-label">Now Playing</span><span class="ipod-chev">❯</span></a>
@@ -354,8 +354,7 @@ function wrapChrome(os: OSKey, body: string, title: string): string {
       <a class="sm-item" href="https://cerebras.ai" style="display:block;padding:6px 10px;color:#000;text-decoration:none">⚡ Cerebras.ai</a>
       <a class="sm-item" href="https://apple.com" style="display:block;padding:6px 10px;color:#000;text-decoration:none">🍎 Apple.com</a>
       <a class="sm-item" href="https://news.ycombinator.com" style="display:block;padding:6px 10px;color:#000;text-decoration:none">📰 Hacker News</a>
-      <a class="sm-item" href="https://sorta.so" style="display:block;padding:6px 10px;color:#000;text-decoration:none">🗂 Sorta.so</a>
-      <a class="sm-item" href="https://shimku.com/ipod" style="display:block;padding:6px 10px;color:#000;text-decoration:none">🎵 Shimku iPod</a>
+      <a class="sm-item" href="https://klava.space" style="display:block;padding:6px 10px;color:#000;text-decoration:none">⌨️ Klava Keyboard</a>
       <div style="border-top:1px solid #808080;border-bottom:1px solid #fff;margin:3px 4px"></div>
       <div class="sm-item sm-shutdown" style="padding:6px 10px;color:#000;cursor:pointer">🔌 Shut Down...</div>
     </div>
@@ -368,8 +367,7 @@ function wrapChrome(os: OSKey, body: string, title: string): string {
     <a class="sm-item" href="https://cerebras.ai" style="display:block;padding:6px 12px;color:#000;text-decoration:none">⚡ Cerebras.ai</a>
     <a class="sm-item" href="https://apple.com" style="display:block;padding:6px 12px;color:#000;text-decoration:none">🍎 Apple.com</a>
     <a class="sm-item" href="https://news.ycombinator.com" style="display:block;padding:6px 12px;color:#000;text-decoration:none">📰 Hacker News</a>
-    <a class="sm-item" href="https://sorta.so" style="display:block;padding:6px 12px;color:#000;text-decoration:none">🗂 Sorta.so</a>
-    <a class="sm-item" href="https://shimku.com/ipod" style="display:block;padding:6px 12px;color:#000;text-decoration:none">🎵 Shimku iPod</a>
+    <a class="sm-item" href="https://klava.space" style="display:block;padding:6px 12px;color:#000;text-decoration:none">⌨️ Klava Keyboard</a>
   </div>
   <div style="background:linear-gradient(#3c8cf3,#1f6ce2);padding:6px 10px;text-align:right;color:#fff">
     <span class="sm-shutdown" style="cursor:pointer;font-weight:bold">🔴 Turn Off Computer</span>

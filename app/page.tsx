@@ -5,10 +5,9 @@ import { OS_DEFS, OS_ORDER, OSKey, buildSrcdoc } from "./themes";
 const PRESETS = [
   "https://cerebras.ai",
   "https://news.ycombinator.com",
-  "https://sorta.so",
+  "https://klava.space",
   "https://en.wikipedia.org/wiki/Wafer-scale_integration",
   "https://stripe.com",
-  "https://shimku.com/ipod",
 ];
 
 const PROVIDERS = {
@@ -369,4 +368,4 @@ const lbl: any = { fontSize: 10, color: "#5c6478", letterSpacing: 1, fontWeight:
 const popover: any = { position: "absolute", right: 14, top: 120, zIndex: 40, width: 340, background: "#0d1119", border: "1px solid #232b3b", borderRadius: 14, padding: 16, boxShadow: "0 20px 60px rgba(0,0,0,.6)" };
 const frame: any = { flex: 1, width: "100%", height: "100%", minHeight: "70vh", border: "1px solid #1b2130", borderRadius: 12, background: "#fff" };
 
-const DEMO_SRCDOC = buildSrcdoc("win95", `<div class="window" style="width:100%"><div class="title-bar"><div class="title-bar-text">OS Morph — Demo</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div><div class="window-body"><ul role="menu-bar"><li role="menuitem">File</li><li role="menuitem">Edit</li><li role="menuitem">Help</li></ul><p style="margin:12px 2px">👋 Paste your <b>Cerebras</b> key (🔑), enter a URL, pick an OS era, and hit <b>Transform</b>. Switching OS on the same URL re-renders instantly from cache.</p><fieldset><legend>Try a preset</legend><p>cerebras.ai · news.ycombinator.com · sorta.so · stripe.com · shimku.com/ipod</p></fieldset><div class="status-bar"><p class="status-bar-field">Ready</p><p class="status-bar-field">Cerebras</p></div></div></div>`, "OS Morph");
+const DEMO_SRCDOC = buildSrcdoc("win95", `<div class="window" style="width:100%"><div class="title-bar"><div class="title-bar-text">OS Morph — Demo</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div><div class="window-body"><ul role="menu-bar"><li role="menuitem">File</li><li role="menuitem">Edit</li><li role="menuitem">Help</li></ul><p style="margin:12px 2px">👋 Paste your <b>Cerebras</b> key (🔑), enter a URL, pick an OS era, and hit <b>Transform</b>. Switching OS on the same URL re-renders instantly from cache.</p><fieldset><legend>Try a preset</legend><p>cerebras.ai · news.ycombinator.com · stripe.com · klava.space</p></fieldset><div class="status-bar"><p class="status-bar-field">Ready</p><p class="status-bar-field">Cerebras</p></div></div></div>`, "OS Morph");
