@@ -39,24 +39,32 @@ Inside window-pane: <h1>/<h2>/<p>, <button class="btn">, <button class="btn btn-
     prompt: `${COMMON_FRAGMENT}
 TARGET: iOS 6 skeuomorphic. Structure:
 <div class="nav"><button class="nav-back">Back</button><span class="nav-title">SITE TITLE</span><button class="nav-btn">Done</button></div>
-then sections: <div class="group-title">SECTION</div><div class="group">rows</div>.
+First, turn the site's main nav/submenus into an iOS 6 glossy app-icon grid (4-8 icons):
+<div class="ios6-grid"><a href="https://REAL" class="ios6-app"><span class="ios6-ico" style="background:linear-gradient(#5ac8fa,#007aff)">🧭</span><span class="ios6-lbl">Short</span></a>...</div> (pick distinct vibrant gradients & fitting emoji per submenu).
+Then sections: <div class="group-title">SECTION</div><div class="group">rows</div>.
 Rows: <a href="https://REAL" class="cell"><span class="cell-label">Label</span><span class="cell-value">value</span></a> (chevron auto). Plain row <div class="cell"><p>..</p></div>. Buttons <button class="gel">Action</button> / <button class="gel red">Delete</button>.` },
   holo: { key: "holo", label: "Android Holo", emoji: "🤖", mode: "fragment", cssUrls: [],
     prompt: `${COMMON_FRAGMENT}
 TARGET: Android 4.0 Holo Dark. Structure:
 <div class="actionbar"><span class="ab-icon">◆</span><span class="ab-title">SITE TITLE</span><span class="ab-action">⋮</span></div>
 <div class="tabs"><div class="tab active" role="tab">TAB</div><div class="tab" role="tab">TAB</div></div> (uppercase, from nav) with a <div role="tabpanel"> per tab.
+Inside the first tabpanel, include a Holo app-icon grid for key submenus (4-8 icons):
+<div class="holo-grid"><a href="https://REAL" class="holo-app"><span class="holo-ico">⚡</span><span class="holo-lbl">Short</span></a>...</div>.
 Rows: <a href="https://REAL" class="list-item"><span class="li-title">Title</span><span class="li-sub">subtitle</span></a>. Section <div class="section-header">SECTION</div>. Body <p class="holo-p">. Button <button class="holo-btn">ACTION</button>.` },
   webos: { key: "webos", label: "webOS", emoji: "🌊", mode: "fragment", cssUrls: [],
     prompt: `${COMMON_FRAGMENT}
 TARGET: Palm webOS card. Structure:
 <div class="card-header">SITE TITLE</div><div class="card-body">...</div>.
-Inside: <div class="palm-title">SECTION</div><div class="palm-group"><a href="https://REAL" class="palm-row"><span>Label</span><span class="palm-val">value</span></a>..</div>, <p class="palm-p">, <button class="palm-btn">Action</button>.` },
+At the top of card-body, put a webOS launcher icon grid for key submenus (4-8 icons):
+<div class="palm-grid"><a href="https://REAL" class="palm-app"><span class="palm-ico">🌊</span><span class="palm-lbl">Short</span></a>...</div>.
+Then: <div class="palm-title">SECTION</div><div class="palm-group"><a href="https://REAL" class="palm-row"><span>Label</span><span class="palm-val">value</span></a>..</div>, <p class="palm-p">, <button class="palm-btn">Action</button>.` },
   "modern-ios": { key: "modern-ios", label: "Modern iOS", emoji: "📲", mode: "fragment", cssUrls: [],
     prompt: `${COMMON_FRAGMENT}
 TARGET: Modern iOS (iOS 17). Structure:
 <div class="mios-nav"><span class="mios-title">SITE TITLE</span></div>
-<div class="mios-section-title">SECTION</div><div class="mios-card">rows</div>.
+First, turn the main nav/submenus into an iOS 17 app-icon grid (4-8 icons):
+<div class="mios-grid"><a href="https://REAL" class="mios-app"><span class="mios-ico" style="background:linear-gradient(#34c759,#30b0c7)">✨</span><span class="mios-lbl">Short</span></a>...</div> (distinct modern gradients & fitting emoji per submenu).
+Then <div class="mios-section-title">SECTION</div><div class="mios-card">rows</div>.
 Rows: <a href="https://REAL" class="mios-row"><span class="mios-label">Label</span><span class="mios-value">value ›</span></a>. Body <p class="mios-p">. Button <button class="mios-btn">Action</button>.` },
   macos: { key: "macos", label: "macOS", emoji: "💻", mode: "fragment", cssUrls: [],
     prompt: `${COMMON_FRAGMENT}
@@ -120,7 +128,12 @@ const SHELL_CSS: Partial<Record<OSKey, string>> = {
     .gel.red{border-color:#8f1f1f;background:linear-gradient(#e67a7a,#c33 50%,#b02020 51%,#8f1515)}
     .tabbar{position:fixed;bottom:0;width:320px;height:49px;background:linear-gradient(#5a5a5a,#1a1a1a);border-top:1px solid #000;display:flex}
     .tabbar .tab{flex:1;color:#8f8f8f;font-size:10px;text-align:center;padding-top:7px}
-    .tabbar .tab.active{color:#4a9bff;text-shadow:0 0 6px #2f7fe6}`,
+    .tabbar .tab.active{color:#4a9bff;text-shadow:0 0 6px #2f7fe6}
+    .ios6-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding:14px 12px 6px}
+    .ios6-app{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:4px}
+    .ios6-ico{position:relative;width:54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65);overflow:hidden;border:1px solid rgba(0,0,0,.25)}
+    .ios6-ico::after{content:"";position:absolute;top:0;left:-10%;right:-10%;height:50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.12));border-radius:0 0 50% 50%;pointer-events:none}
+    .ios6-lbl{font-size:11px;font-weight:bold;color:#333;text-shadow:0 1px 0 rgba(255,255,255,.7);text-align:center;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`,
   holo: `
     html,body{margin:0;height:100%;font-family:Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
     body{background:linear-gradient(#0a0a0a,#15191c);color:#dcdcdc;padding-bottom:48px;overflow:auto}
@@ -134,7 +147,11 @@ const SHELL_CSS: Partial<Record<OSKey, string>> = {
     .li-title{display:block;font-size:16px;color:#fff}.li-sub{display:block;font-size:13px;color:#8f8f8f;margin-top:2px}
     .holo-p{padding:10px 16px;color:#cfcfcf;font-size:14px;line-height:1.5}
     .holo-btn{margin:14px 16px;padding:10px 18px;background:#2a2f33;color:#33b5e5;border:1px solid #33b5e5;text-transform:uppercase;font-size:13px;border-radius:2px}
-    .navbar{position:fixed;left:0;right:0;bottom:0;height:40px;background:#000;display:flex;align-items:center;justify-content:center;gap:64px;font-size:18px;color:#cfcfcf;border-top:1px solid #222}`,
+    .navbar{position:fixed;left:0;right:0;bottom:0;height:40px;background:#000;display:flex;align-items:center;justify-content:center;gap:64px;font-size:18px;color:#cfcfcf;border-top:1px solid #222}
+    .holo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;padding:14px 12px 6px}
+    .holo-app{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:5px}
+    .holo-ico{width:50px;height:50px;border-radius:6px;background:linear-gradient(#262c31,#181c20);border:1px solid #33b5e5;box-shadow:0 2px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-size:24px}
+    .holo-lbl{font-size:11px;color:#dcdcdc;text-align:center;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`,
   webos: `
     html,body{margin:0;height:100%;font-family:"Helvetica Neue",Prelude,Arial,sans-serif}
     body{background:radial-gradient(circle at 50% 30%,#1c1c1c,#050505);display:flex;flex-direction:column;align-items:center;padding:26px 0 36px;box-sizing:border-box;min-height:100vh;overflow:auto}
@@ -149,7 +166,11 @@ const SHELL_CSS: Partial<Record<OSKey, string>> = {
     .palm-val{color:#888;font-size:14px}.palm-p{padding:8px 18px;color:#333;font-size:14px;line-height:1.5}
     .palm-btn{display:block;margin:14px auto;padding:10px 26px;border-radius:20px;border:1px solid #999;background:linear-gradient(#fdfdfd,#d4d4d4);color:#222;font-size:15px}
     .gesture{position:fixed;bottom:0;left:0;right:0;height:26px;background:#000;display:flex;align-items:center;justify-content:center}
-    .gesture i{display:block;width:120px;height:4px;border-radius:3px;background:#2fd0e6;box-shadow:0 0 10px #2fd0e6}`,
+    .gesture i{display:block;width:120px;height:4px;border-radius:3px;background:#2fd0e6;box-shadow:0 0 10px #2fd0e6}
+    .palm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:10px 10px 4px}
+    .palm-app{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:4px}
+    .palm-ico{width:48px;height:48px;border-radius:50%;background:linear-gradient(#fff,#cfcfcc);border:1px solid #aaa;box-shadow:0 3px 6px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:22px}
+    .palm-lbl{font-size:11px;font-weight:bold;color:#333;text-align:center;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`,
   "modern-ios": `
     html,body{margin:0;height:100%;font-family:-apple-system,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
     body{background:#f2f2f7;color:#000;padding-bottom:20px;overflow:auto}
@@ -161,7 +182,11 @@ const SHELL_CSS: Partial<Record<OSKey, string>> = {
     .mios-card .mios-row:last-child{border-bottom:none}
     .mios-value{color:#8e8e93;font-size:16px}
     .mios-p{padding:10px 20px;color:#3c3c43;font-size:15px;line-height:1.5}
-    .mios-btn{display:block;width:calc(100% - 32px);margin:16px;padding:14px;border:none;border-radius:14px;background:#007aff;color:#fff;font-size:17px;font-weight:600}`,
+    .mios-btn{display:block;width:calc(100% - 32px);margin:16px;padding:14px;border:none;border-radius:14px;background:#007aff;color:#fff;font-size:17px;font-weight:600}
+    .mios-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:14px 16px 4px}
+    .mios-app{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:5px}
+    .mios-ico{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+    .mios-lbl{font-size:11px;font-weight:500;color:#1c1c1e;text-align:center;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`,
   macos: `
     html,body{margin:0;height:100%;font-family:-apple-system,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
     body{background:linear-gradient(135deg,#8e9eab,#eef2f3);padding:24px;box-sizing:border-box;overflow:auto}
@@ -191,8 +216,9 @@ const SHELL_CSS: Partial<Record<OSKey, string>> = {
     .ipod-row .ipod-chev{color:#9aa;font-weight:bold}
     .ipod-row.selected{background:linear-gradient(#73b8f5,#2f7fe6);color:#fff}
     .ipod-row.selected .ipod-chev{color:#fff}
-    .clickwheel{margin:18px auto 0;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fdfdfd,#d9d9dc);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),0 2px 6px rgba(0,0,0,.25);position:relative;border:1px solid #c2c2c5}
-    .clickwheel .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#dcdce0);box-shadow:inset 0 1px 2px #fff,0 1px 3px rgba(0,0,0,.3);border:1px solid #c2c2c5}
+    .clickwheel{margin:18px auto 0;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fdfdfd,#d9d9dc);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),0 2px 6px rgba(0,0,0,.25);position:relative;border:1px solid #c2c2c5;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+    .clickwheel:active{cursor:grabbing}
+    .clickwheel .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#dcdce0);box-shadow:inset 0 1px 2px #fff,0 1px 3px rgba(0,0,0,.3);border:1px solid #c2c2c5;cursor:pointer}
     .clickwheel span{position:absolute;color:#8a8a8f;font-size:11px;font-weight:bold;letter-spacing:.5px}
     .cw-menu{top:9px;left:50%;transform:translateX(-50%)}
     .cw-l{left:12px;top:50%;transform:translateY(-50%);font-size:14px}
@@ -216,33 +242,84 @@ function interactionScript(): string {
       if(tab&&tab.parentElement){var list=tab.parentElement;var kids=[].slice.call(list.children);var idx=kids.indexOf(tab);kids.forEach(function(t){t.setAttribute('aria-selected','false');t.classList.remove('active');});tab.setAttribute('aria-selected','true');tab.classList.add('active');var panels=document.querySelectorAll('[role=tabpanel]');[].forEach.call(panels,function(p,i){p.style.display=(i===idx)?'':'none';});}
     });
     var panels=document.querySelectorAll('[role=tabpanel]');if(panels.length>1){[].forEach.call(panels,function(p,i){p.style.display=i===0?'':'none';});}
-    // iPod clickwheel navigation
-    var rows=[].slice.call(document.querySelectorAll('.ipod-row'));
-    if(rows.length){var sel=rows.findIndex(function(r){return r.classList.contains('selected');});if(sel<0)sel=0;
-      function paint(){rows.forEach(function(r,i){r.classList.toggle('selected',i===sel);});rows[sel].scrollIntoView({block:'nearest'});}
-      function move(d){sel=(sel+d+rows.length)%rows.length;paint();}
-      function open(){var r=rows[sel];var h=r.getAttribute('href')||'';if(/^https?:/i.test(h))nav(r.href);}
-      paint();
-      var cw=document.querySelector('.clickwheel');
-      if(cw){cw.querySelector('.cw-r').onclick=function(){move(1);};cw.querySelector('.cw-l').onclick=function(){move(-1);};cw.querySelector('.center').onclick=open;cw.querySelector('.cw-b').onclick=function(){move(1);};}
-      document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){move(1);}else if(e.key==='ArrowUp'){move(-1);}else if(e.key==='Enter'){open();}});
+    // iPod clickwheel navigation: circular drag rotation, mouse wheel, buttons, arrow keys, click tick
+    var ipodSel=0,audioCtx=null;
+    function tick(){
+      try{
+        if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
+        if(!audioCtx)return;
+        if(audioCtx.state==='suspended')audioCtx.resume();
+        var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.type='triangle';o.frequency.value=1600;
+        g.gain.setValueAtTime(0.06,audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.015);
+        o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.016);
+      }catch(e){}
+    }
+    function ipodRows(){return [].slice.call(document.querySelectorAll('.ipod-row'));}
+    function ipodPaint(scroll){
+      var rows=ipodRows();if(!rows.length)return;
+      if(ipodSel>=rows.length)ipodSel=rows.length-1;
+      if(ipodSel<0)ipodSel=0;
+      rows.forEach(function(r,i){r.classList.toggle('selected',i===ipodSel);});
+      if(scroll&&rows[ipodSel])rows[ipodSel].scrollIntoView({block:'nearest'});
+    }
+    function ipodMove(d){
+      var rows=ipodRows();if(!rows.length)return;
+      ipodSel=(ipodSel+d+rows.length)%rows.length;
+      ipodPaint(true);tick();
+    }
+    function ipodOpen(){
+      var rows=ipodRows();if(!rows.length)return;
+      var r=rows[ipodSel];if(!r)return;
+      var h=r.getAttribute('href')||'';if(/^https?:/i.test(h))nav(r.href);
+    }
+    var cw=document.querySelector('.clickwheel');
+    if(cw){
+      var dragging=false,moved=false,lastAngle=0,accum=0;
+      function getAngle(e){
+        var rect=cw.getBoundingClientRect();
+        return Math.atan2(e.clientY-(rect.top+rect.height/2),e.clientX-(rect.left+rect.width/2));
+      }
+      cw.addEventListener('pointerdown',function(e){
+        if(e.target&&e.target.closest&&e.target.closest('.center'))return;
+        dragging=true;moved=false;accum=0;lastAngle=getAngle(e);
+        if(cw.setPointerCapture)try{cw.setPointerCapture(e.pointerId);}catch(err){}
+      });
+      cw.addEventListener('pointermove',function(e){
+        if(!dragging)return;
+        var a=getAngle(e),da=a-lastAngle;
+        if(da>Math.PI)da-=2*Math.PI;
+        if(da<-Math.PI)da+=2*Math.PI;
+        lastAngle=a;accum+=da;
+        var step=0.45;
+        while(accum>=step){accum-=step;moved=true;ipodMove(1);}
+        while(accum<=-step){accum+=step;moved=true;ipodMove(-1);}
+      });
+      function endDrag(){dragging=false;}
+      cw.addEventListener('pointerup',endDrag);
+      cw.addEventListener('pointercancel',endDrag);
+      cw.addEventListener('wheel',function(e){e.preventDefault();ipodMove(e.deltaY>0?1:-1);},{passive:false});
+      var scr=document.querySelector('.ipod-screen');
+      if(scr)scr.addEventListener('wheel',function(e){if(ipodRows().length){e.preventDefault();ipodMove(e.deltaY>0?1:-1);}},{passive:false});
+      cw.querySelector('.cw-r').addEventListener('click',function(){if(!moved)ipodMove(1);});
+      cw.querySelector('.cw-l').addEventListener('click',function(){if(!moved)ipodMove(-1);});
+      cw.querySelector('.cw-b').addEventListener('click',function(){if(!moved)ipodMove(1);});
+      cw.querySelector('.cw-menu').addEventListener('click',function(){if(!moved){ipodSel=0;ipodPaint(true);tick();}});
+      cw.querySelector('.center').addEventListener('click',ipodOpen);
+      document.addEventListener('keydown',function(e){
+        if(e.key==='ArrowDown'){e.preventDefault();ipodMove(1);}
+        else if(e.key==='ArrowUp'){e.preventDefault();ipodMove(-1);}
+        else if(e.key==='Enter'){ipodOpen();}
+      });
+      ipodPaint(false);
     }
 
     // Re-init panels + iPod rows after in-place streaming DOM patches (zero flicker!)
     function initDynamic(){
       var panels=document.querySelectorAll('[role=tabpanel]');
       if(panels.length>1){[].forEach.call(panels,function(p,i){p.style.display=i===0?'':'none';});}
-      var rows=[].slice.call(document.querySelectorAll('.ipod-row'));
-      if(rows.length){
-        var sel=rows.findIndex(function(r){return r.classList.contains('selected');});
-        if(sel<0)sel=0;
-        function paint(){rows.forEach(function(r,i){r.classList.toggle('selected',i===sel);});}
-        function move(d){sel=(sel+d+rows.length)%rows.length;paint();}
-        function open(){var r=rows[sel];var h=r.getAttribute('href')||'';if(/^https?:/i.test(h))nav(r.href);}
-        paint();
-        var cw=document.querySelector('.clickwheel');
-        if(cw){cw.querySelector('.cw-r').onclick=function(){move(1);};cw.querySelector('.cw-l').onclick=function(){move(-1);};cw.querySelector('.center').onclick=open;cw.querySelector('.cw-b').onclick=function(){move(1);};}
-      }
+      ipodPaint(false);
     }
     window.addEventListener('message',function(e){
       if(e.data&&e.data.type==='os-morph-patch'){
